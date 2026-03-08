@@ -71,8 +71,8 @@ def change_ref_point(f, p_coeffs, xi, x_val, sign):
         xi[xi_index] = x_val
     return xi 
 
-def check_diff(prev_xi, new_xi, tol = 1e-10): 
-    return iterations > 5 and np.max(np.abs(prev_xi-new_xi)) < tol
+def check_diff(tol = 1e-10): 
+    return len(prev_max_errors) > 5 and np.abs(prev_max_errors[-1][1] - prev_max_errors[-2][1]) < tol
 
 def plot():
     plt.figure(figsize=(10, 7))
@@ -115,10 +115,9 @@ for i in range(iterations):
         print('Oscillerar')
         break
 
-    prev_xi = xi.copy()
     xi = change_ref_point(f, p_coeffs, xi, x_val, sign)
     print('max|e(x)| =', max_e_of_x, 'vid x= ', x_val)
-    if check_diff(prev_xi, xi):
+    if check_diff():
         print('Konvergerar')
         break
     print('iteration: ', i+1)
